@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Eye — Field Inspection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'teal-accent': '#0D9488',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#160084',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F2798',
+        'light-on-primary-container': '#E2DFFF',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002B75',
+        'light-tertiary': '#005049',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F1',
+        'light-on-surface-variant': '#464553',
+        'light-outline': '#777584',
+        'light-outline-variant': '#C8C4D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#24188E',
+        'dark-primary-container': '#2F2798',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00433D',
+        'dark-on-tertiary-container': '#B3FFF3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464553',
+        'dark-on-surface-variant': '#C8C4D5',
+        'dark-outline': '#918F9E',
+        'dark-outline-variant': '#464553',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5450BD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION (256px on desktop, drawer on mobile) -->
+    <aside id="verifier-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[884px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">CIVIC EYE</span>
+              <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Independent Verifier</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Verifier Navigation" class="flex flex-col gap-1">
+          <a href="../verifier-dashboard/VerifierDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../verifier-evidence-comparison/VerifierEvidenceComparison.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Pending Verifications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">14</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment_turned_in</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Assigned Inspections</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Verification History</span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3</span>
+          </a>
+          <div class="my-2 border-t border-light-outline-variant/50"></div>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">My Profile</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-light-outline-variant/50 flex flex-col gap-3">
+        <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/40 flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-on-success-container">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_lock</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Audit Integrity Active</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dr. Ananya Mohanty · IV-BBSR-042</p>
+        </div>
+        <button type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-error hover:bg-light-error-container/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN MOBILE-FIRST FIELD INSPECTION SHELL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="../verifier-dashboard/VerifierDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm sm:text-label-md whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            Back to Verification Dashboard
+          </a>
+        </div>
+
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          Verified Authority
+        </span>
+      </header>
+
+      <!-- CONTENT CONTAINER (Mobile-first single column, expands cleanly on desktop) -->
+      <main class="flex-1 p-4 sm:p-6 flex flex-col gap-5 max-w-3xl lg:max-w-5xl w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section aria-label="Field Inspection Case Header" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Field Inspection</h1>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Inspection: Pending</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Verify the reality. Document the change.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-light-outline-variant/50">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Complaint ID</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">CE-2026-00124</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Issue</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pothole Repair</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Category</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Road Infrastructure</span>
+            </div>
+            <div class="col-span-2 sm:col-span-2 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Location</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Patia, Bhubaneswar, Odisha</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Inspection Deadline</span>
+              <span class="font-mono text-mono-sm text-light-error tabular-nums" data-design-text-token="mono-sm">Nov 25 · 5:00 PM</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LOCATION AND NAVIGATION SECTION -->
+        <section aria-label="Location and GPS Verification" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Location &amp; On-Site GPS Check</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Patia Square, Nandankanan Rd, Ward 3, Bhubaneswar, Odisha</p>
+          </header>
+
+          <!-- Interactive Map Preview -->
+          <div class="relative rounded-md border border-light-outline-variant/60 bg-light-surface-container-low overflow-hidden h-44">
+            <svg viewBox="0 0 600 180" class="w-full h-full" role="img" aria-label="Map preview of Patia Square inspection site">
+              <rect width="600" height="180" fill="#EFF4FF"></rect>
+              <path d="M0 55 L600 55 M0 125 L600 125 M160 0 L160 180 M310 0 L310 180 M460 0 L460 180" stroke="#DCE9FF" stroke-width="6"></path>
+              <circle cx="310" cy="90" r="40" fill="#DBEAFE" fill-opacity="0.6" stroke="#0050CC" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+              <circle cx="310" cy="90" r="7" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="2"></circle>
+              <circle id="verifier-gps-pin" cx="322" cy="84" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" opacity="0"></circle>
+              <text x="235" y="74" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#93000A">Reported Issue</text>
+              <text x="248" y="148" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B1C30">20.3533° N, 85.8266° E</text>
+            </svg>
+          </div>
+
+          <!-- GPS Permission & Detection State (Never pretends verified before capture) -->
+          <div id="gps-status-box" class="p-3.5 rounded-md bg-warning-container/60 border border-warning/30 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-warning-container" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">location_off</span>
+                <span id="gps-status-title">GPS Permission Required</span>
+              </span>
+              <span id="gps-distance-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Not Captured</span>
+            </div>
+            <p id="gps-status-desc" class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+              Original GPS: 20.3533° N, 85.8266° E · Grant location access at the site to verify proximity.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="detect-gps-btn" type="button" class="w-full py-2.5 px-4 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">my_location</span>
+              Detect Current GPS
+            </button>
+            <button type="button" class="w-full py-2.5 px-4 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">directions</span>
+              Navigate to Location
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. ORIGINAL ISSUE REFERENCE -->
+        <section aria-label="Original Issue Reference" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Original Issue Reference</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdVpeiuA9bWGF-2qNp8ex3YXJQqbrUcq3Mxzp28sSpuNN2QSSdaR0qk7XOJVuLEtbxoZLY7qPA94_QnrpayCd6kvv_KaifYOqu_bfH9XAGYTkuC3S_-6OdAJ8mxMYR8RjQG5JBeYRnCkJnXp_b8T663txxHw3LOaX2OuUaEt6EJJhoadW1G0k8IKnFzhJ1eydJW-lFxenhOj2LSeibJFyMfDbQ1VRaj-nIxPBUp56J700H3QRScj8" alt="Original citizen reported pothole at Patia" class="w-full h-44 object-cover rounded-md border border-light-outline-variant/60">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original Description</span>
+                <p class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">
+                  &#34;Deep, jagged pothole (~1.2m wide) near Patia Square bus stop causing two-wheeler skids and waterlogging.&#34;
+                </p>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original GPS Coordinates</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">20.3533° N, 85.8266° E</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. LIVE INSPECTION AND EVIDENCE CAPTURE -->
+        <section aria-label="Live Inspection and Evidence Capture" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Live Inspection &amp; Evidence Capture</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Submit fresh evidence captured at the actual inspection location.</p>
+            </div>
+            <span id="camera-perm-badge" class="self-start sm:self-auto px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Camera: Permission Ready</span>
+          </header>
+
+          <!-- Fresh Evidence Notice -->
+          <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/50 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-body-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">photo_camera</span>
+            <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+              Do not reuse the original complaint photograph. Fresh on-site photos are stamped with live inspection time and GPS coordinates.
+            </p>
+          </div>
+
+          <!-- Large Camera Preview Area -->
+          <div class="relative rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface h-52 flex flex-col items-center justify-center gap-2 p-4 text-center">
+            <span class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">linked_camera</span>
+            </span>
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Field Camera Viewfinder</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tap &#34;Capture Fresh Photograph&#34; below to record live evidence</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="capture-photo-btn" type="button" class="w-full py-3 px-4 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_camera</span>
+              Capture Fresh Photograph
+            </button>
+            <label for="upload-photo-input" class="w-full py-3 px-4 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">upload</span>
+              Upload Photograph
+              <input id="upload-photo-input" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+
+          <!-- Captured Evidence Thumbnails Container -->
+          <div id="captured-evidence-list" class="hidden flex-col gap-3 pt-2 border-t border-light-outline-variant/50">
+            <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant/60 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1IPnny2s2wJpaRKgCxzVAVhmbobcfmGsJEePGVzawEO8SvICJu6zszcmNghrcesejgmybbFXbJO_2CcCVqw0Jd9GP1i7O0hndA_ombySp0UL4LegSGqAUl5an602349gl1JUbyu8cwnycYJALZjhGIdV-z8HE0TFB_Xya2TRGYsyj6HM9qi7uKyTMD-2cQJRJzWYVQjhB-sMQoHN3b-54YujXmOL0Lrh0wMr54yelODhiz2SJWMLWZXD7EIQ3azb0" alt="Freshly captured field inspection photograph" class="w-16 h-16 rounded-sm object-cover border border-light-outline-variant shrink-0">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span class="font-label text-label-md text-on-success-container truncate" data-design-text-token="label-md">Fresh Field Photo #1</span>
+                  <span id="capture-timestamp" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 25, 2026 · 6:50 AM</span>
+                  <span id="capture-gps-tag" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">GPS: Pending capture</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="retake-photo-btn" type="button" aria-label="Retake photograph" class="p-2 rounded-DEFAULT border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                </button>
+                <button id="delete-photo-btn" type="button" aria-label="Delete photograph" class="p-2 rounded-DEFAULT border border-light-error/40 text-light-error hover:bg-light-error-container/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PHYSICAL INSPECTION CHECKLIST -->
+        <section aria-label="Physical Inspection Checklist" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Physical Inspection Checklist</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Assess actual on-site conditions across all 5 criteria</p>
+            </div>
+            <span id="field-chk-progress" class="self-start sm:self-auto px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">0 / 5 Completed</span>
+          </header>
+
+          <div class="flex flex-col gap-3">
+            <!-- Q1 -->
+            <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1. Has the original problem been completely resolved?</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-fq="q1" data-fval="Fully Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Fully Resolved</button>
+                <button type="button" data-fq="q1" data-fval="Partially Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Partially Resolved</button>
+                <button type="button" data-fq="q1" data-fval="Not Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Not Resolved</button>
+                <button type="button" data-fq="q1" data-fval="Unable to Verify" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Unable to Verify</button>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2. Is any visible damage remaining?</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-fq="q2" data-fval="Fully Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Fully Resolved</button>
+                <button type="button" data-fq="q2" data-fval="Partially Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Partially Resolved</button>
+                <button type="button" data-fq="q2" data-fval="Not Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Not Resolved</button>
+                <button type="button" data-fq="q2" data-fval="Unable to Verify" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Unable to Verify</button>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">3. Is the surrounding area safe and usable?</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-fq="q3" data-fval="Fully Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Fully Resolved</button>
+                <button type="button" data-fq="q3" data-fval="Partially Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Partially Resolved</button>
+                <button type="button" data-fq="q3" data-fval="Not Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Not Resolved</button>
+                <button type="button" data-fq="q3" data-fval="Unable to Verify" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Unable to Verify</button>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">4. Does the actual location match the reported location?</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-fq="q4" data-fval="Fully Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Fully Resolved</button>
+                <button type="button" data-fq="q4" data-fval="Partially Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Partially Resolved</button>
+                <button type="button" data-fq="q4" data-fval="Not Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Not Resolved</button>
+                <button type="button" data-fq="q4" data-fval="Unable to Verify" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Unable to Verify</button>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">5. Is the submitted department evidence consistent with the physical condition?</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" data-fq="q5" data-fval="Fully Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Fully Resolved</button>
+                <button type="button" data-fq="q5" data-fval="Partially Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Partially Resolved</button>
+                <button type="button" data-fq="q5" data-fval="Not Resolved" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Not Resolved</button>
+                <button type="button" data-fq="q5" data-fval="Unable to Verify" class="fchk-btn py-2 px-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Unable to Verify</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. INSPECTION NOTES -->
+        <section aria-label="Inspection Notes" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Inspection Notes</h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="field-observations" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Physical Observations (Required)</label>
+            <textarea id="field-observations" rows="3" placeholder="Describe your physical observations..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface p-3 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="additional-remarks" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Additional Remarks (Optional)</label>
+            <input id="additional-remarks" type="text" placeholder="Traffic conditions, drainage notes, or follow-up timing..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+          </div>
+        </section>
+
+        <!-- 7. FINAL INSPECTION DECISION -->
+        <section aria-label="Final Inspection Decision" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Inspection Recommendation</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select your field finding to route into the authorized verification workflow</p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-rec="Confirm Issue Resolved" class="rec-btn p-3.5 rounded-DEFAULT bg-success text-on-success font-label text-label-md flex items-center gap-2.5 cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span>Confirm Issue Resolved</span>
+            </button>
+
+            <button type="button" data-rec="Issue Partially Resolved" class="rec-btn p-3.5 rounded-DEFAULT bg-warning text-on-warning font-label text-label-md flex items-center gap-2.5 cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">rule</span>
+              <span>Issue Partially Resolved</span>
+            </button>
+
+            <button type="button" data-rec="Issue Not Resolved" class="rec-btn p-3.5 rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md flex items-center gap-2.5 cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">cancel</span>
+              <span>Issue Not Resolved</span>
+            </button>
+
+            <button type="button" data-rec="Unable to Verify – Escalate" class="rec-btn p-3.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md flex items-center gap-2.5 cursor-pointer transition-colors hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">escalator_warning</span>
+              <span>Unable to Verify – Escalate</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 8. INSPECTION SUMMARY & SUBMIT -->
+        <section aria-label="Inspection Summary" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col gap-0.5">
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Inspection Summary</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Audit record preview prior to final submission</p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Complaint &amp; Location</span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">CE-2026-00124 · Patia, Bhubaneswar</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">GPS Verification Status</span>
+              <span id="summary-gps" class="font-mono text-mono-sm text-on-warning-container" data-design-text-token="mono-sm">Pending GPS Capture</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fresh Photographs</span>
+              <span id="summary-photos" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">0 captured</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Selected Recommendation</span>
+              <span id="summary-rec" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">None selected</span>
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Verifier Comments</span>
+              <span id="summary-notes" class="font-body text-body-sm text-light-on-surface-variant italic" data-design-text-token="body-sm">No observations entered yet.</span>
+            </div>
+          </div>
+
+          <button id="submit-report-btn" type="button" disabled class="w-full py-3.5 px-5 rounded-DEFAULT bg-light-primary text-light-on-primary disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant disabled:border disabled:border-light-outline-variant disabled:cursor-not-allowed font-label text-label-lg inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            Submit Inspection Report
+          </button>
+          <p id="submit-requirements-hint" class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+            Requires GPS capture, 1+ fresh photo, all 5 checklist items, observation notes, and a recommendation.
+          </p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- FINAL CONFIRMATION MODAL -->
+  <div id="submit-confirm-modal" class="fixed inset-0 z-50 bg-light-scrim/50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CE-2026-00124 · Auditable Field Record</span>
+        <h3 id="submit-modal-title" class="font-headline text-headline-sm text-light-on-surface">Confirm Inspection Submission</h3>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        This field inspection report will be timestamped, geo-signed by Dr. Ananya Mohanty (IV-BBSR-042), and routed to the verification workflow.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancel-submit-btn" type="button" class="px-4 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">Cancel</button>
+        <button id="confirm-submit-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('verifier-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+      if (openBtn) openBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const state = {
+        gpsCaptured: false,
+        photoCount: 0,
+        checklist: {},
+        notes: '',
+        recommendation: ''
+      };
+
+      const submitBtn = document.getElementById('submit-report-btn');
+      const hintEl = document.getElementById('submit-requirements-hint');
+
+      function evaluateSubmitGate() {
+        const chkCount = Object.keys(state.checklist).length;
+        const ready = state.gpsCaptured && state.photoCount > 0 && chkCount === 5 && state.notes.trim().length > 0 && state.recommendation !== '';
+        submitBtn.disabled = !ready;
+        hintEl.textContent = ready
+          ? 'All audit requirements satisfied. Ready to submit field report.'
+          : 'Requires GPS capture, 1+ fresh photo, all 5 checklist items, observation notes, and a recommendation.';
+      }
+
+      // GPS Detection
+      document.getElementById('detect-gps-btn').addEventListener('click', function () {
+        state.gpsCaptured = true;
+        const box = document.getElementById('gps-status-box');
+        box.className = 'p-3.5 rounded-md bg-success-container/60 border border-success/30 flex flex-col gap-2';
+        document.getElementById('gps-status-title').textContent = 'GPS Verified On-Site';
+        document.getElementById('gps-distance-badge').textContent = '12m from target';
+        document.getElementById('gps-distance-badge').className = 'px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-on-success-container font-mono text-mono-sm tabular-nums';
+        document.getElementById('gps-status-desc').textContent = 'Current GPS: 20.3534° N, 85.8267° E · Within 25m on-site inspection radius.';
+        document.getElementById('verifier-gps-pin').setAttribute('opacity', '1');
+        document.getElementById('summary-gps').textContent = 'Verified (12m from target)';
+        document.getElementById('summary-gps').className = 'font-mono text-mono-sm text-on-success-container';
+        document.getElementById('capture-gps-tag').textContent = 'GPS: 20.3534° N, 85.8267° E';
+        evaluateSubmitGate();
+      });
+
+      // Photo Capture
+      function addPhoto() {
+        state.photoCount = 1;
+        document.getElementById('captured-evidence-list').classList.remove('hidden');
+        document.getElementById('captured-evidence-list').classList.add('flex');
+        document.getElementById('summary-photos').textContent = '1 fresh photo captured';
+        evaluateSubmitGate();
+      }
+      document.getElementById('capture-photo-btn').addEventListener('click', addPhoto);
+      document.getElementById('retake-photo-btn').addEventListener('click', addPhoto);
+      document.getElementById('delete-photo-btn').addEventListener('click', function () {
+        state.photoCount = 0;
+        document.getElementById('captured-evidence-list').classList.add('hidden');
+        document.getElementById('captured-evidence-list').classList.remove('flex');
+        document.getElementById('summary-photos').textContent = '0 captured';
+        evaluateSubmitGate();
+      });
+
+      // Checklist
+      document.querySelectorAll('.fchk-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const q = btn.getAttribute('data-fq');
+          const val = btn.getAttribute('data-fval');
+          state.checklist[q] = val;
+          document.querySelectorAll('.fchk-btn[data-fq="' + q + '"]').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          document.getElementById('field-chk-progress').textContent = Object.keys(state.checklist).length + ' / 5 Completed';
+          evaluateSubmitGate();
+        });
+      });
+
+      // Notes
+      const notesEl = document.getElementById('field-observations');
+      notesEl.addEventListener('input', function () {
+        state.notes = notesEl.value;
+        const summaryNotes = document.getElementById('summary-notes');
+        summaryNotes.textContent = state.notes.trim() || 'No observations entered yet.';
+        evaluateSubmitGate();
+      });
+
+      // Recommendation
+      document.querySelectorAll('.rec-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.recommendation = btn.getAttribute('data-rec');
+          document.querySelectorAll('.rec-btn').forEach(function (b) {
+            b.classList.remove('ring-2', 'ring-offset-2', 'ring-light-primary');
+          });
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-light-primary');
+          document.getElementById('summary-rec').textContent = state.recommendation;
+          evaluateSubmitGate();
+        });
+      });
+
+      // Submit Modal
+      const modal = document.getElementById('submit-confirm-modal');
+      submitBtn.addEventListener('click', function () {
+        if (submitBtn.disabled) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('cancel-submit-btn').addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('confirm-submit-btn').addEventListener('click', function () {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    })();
+  </script>
+
+
+</body></html>

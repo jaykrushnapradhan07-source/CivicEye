@@ -1,0 +1,893 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Eye — Evidence Comparison &amp; Verification Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'teal-accent': '#0D9488',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#160084',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F2798',
+        'light-on-primary-container': '#E2DFFF',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002B75',
+        'light-tertiary': '#005049',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F1',
+        'light-on-surface-variant': '#464553',
+        'light-outline': '#777584',
+        'light-outline-variant': '#C8C4D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#24188E',
+        'dark-primary-container': '#2F2798',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00433D',
+        'dark-on-tertiary-container': '#B3FFF3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464553',
+        'dark-on-surface-variant': '#C8C4D5',
+        'dark-outline': '#918F9E',
+        'dark-outline-variant': '#464553',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5450BD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION (256px) — Verifier Portal Shell -->
+    <aside id="verifier-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">CIVIC EYE</span>
+              <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Independent Verifier</span>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Verifier Navigation" class="flex flex-col gap-1">
+          <a href="../verifier-dashboard/VerifierDashboard.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Pending Verifications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">14</span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_turned_in</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Assigned Inspections</span>
+            </span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">history</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Verification History</span>
+            </span>
+          </a>
+
+          <a href="#" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3</span>
+          </a>
+
+          <div class="my-2 border-t border-light-outline-variant/50"></div>
+
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">badge</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">My Profile</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-5 border-t border-light-outline-variant/50 flex flex-col gap-3">
+        <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/40 flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-on-success-container">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_lock</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Audit Integrity Active</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Independent Civic Charter · Bhubaneswar Zone II</p>
+        </div>
+
+        <button type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-error hover:bg-light-error-container/50 transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- CONTEXTUAL TOP BAR (64px) -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden p-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="../verifier-dashboard/VerifierDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            Back to Dashboard
+          </a>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            Verified Authority
+          </span>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-light-outline-variant/60">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbE-5nSjRvpjrY5DKlirdOBUpLnr4xWmz_N_xxotqI858u4tEsPKeAhiNJ81AHzSCo0OnIoKJrbYwm3_jK6LblKRnQm2GG1FOVBlwfke7dCFPt2gWSMfpJodddEWDKENCreuiSQY8YLPZYvMsGwZTc1lnBWya1aetVeUozPwv9fIigDZKrm-TffQLkffjvjKpxzty5niR54K1Zqqj-MqoiOGQF6I4Ntfoa2NvECKCMOm8j_Yz5" alt="Dr. Ananya Mohanty" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+            <div class="hidden xl:flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Dr. Ananya Mohanty</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">IV-BBSR-042</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT CONTAINER -->
+      <main class="flex-1 p-4 sm:p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- 1. PAGE HEADER – CASE INFORMATION -->
+        <section aria-label="Case Information" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-mono-sm text-light-primary bg-light-surface-container-low px-2.5 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">CE-2026-00124</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Road Infrastructure</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">info</span>
+                  Resolution Claimed (Not Yet Verified)
+                </span>
+              </div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Pothole Repair at Patia</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Patia, Bhubaneswar, Odisha · Ward 3 Commercial Corridor</p>
+            </div>
+
+            <div class="flex flex-col items-start lg:items-end gap-1 shrink-0">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">pending_actions</span>
+                Awaiting Verification
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">SLA Deadline: Nov 25, 2026</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant/50">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reported Date</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 9:14 AM</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assigned Verifier</span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Dr. Ananya Mohanty (IV-BBSR-042)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Responsible Department</span>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Public Works Dept · Zone II</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MAIN EVIDENCE COMPARISON WORKSPACE (SIDE-BY-SIDE) -->
+        <section aria-label="Evidence Comparison" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- LEFT PANEL – ORIGINAL COMPLAINT EVIDENCE -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-error shrink-0" aria-hidden="true"></span>
+                  <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Original Complaint Evidence</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Citizen Report</span>
+              </header>
+
+              <!-- Large Evidence Photo with Zoom & Fullscreen Controls -->
+              <div class="relative rounded-md overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low">
+                <img id="original-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCdVpeiuA9bWGF-2qNp8ex3YXJQqbrUcq3Mxzp28sSpuNN2QSSdaR0qk7XOJVuLEtbxoZLY7qPA94_QnrpayCd6kvv_KaifYOqu_bfH9XAGYTkuC3S_-6OdAJ8mxMYR8RjQG5JBeYRnCkJnXp_b8T663txxHw3LOaX2OuUaEt6EJJhoadW1G0k8IKnFzhJ1eydJW-lFxenhOj2LSeibJFyMfDbQ1VRaj-nIxPBUp56J700H3QRScj8" alt="Original citizen photograph of pothole at Patia, Bhubaneswar" class="w-full h-72 sm:h-80 object-cover transition-transform duration-state-change origin-center">
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-light-surface-container-lowest/95 border border-light-outline-variant/60 rounded-DEFAULT p-1 shadow-sm">
+                  <button type="button" data-zoom-target="original-img" data-zoom-dir="out" aria-label="Zoom out original photo" class="p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">zoom_out</span>
+                  </button>
+                  <button type="button" data-zoom-target="original-img" data-zoom-dir="in" aria-label="Zoom in original photo" class="p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">zoom_in</span>
+                  </button>
+                  <button type="button" data-fullscreen-src="../../images/pothole_close.jpg" data-fullscreen-title="Original Complaint Evidence — CE-2026-00124" aria-label="View original photo fullscreen" class="p-1.5 rounded-sm text-light-primary hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Citizen Description -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/40 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Citizen&#39;s Description</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Deep, jagged pothole (~1.2m wide) right beside the Patia Square bus bay. Two-wheelers are swerving into traffic and water pools inside after every shower.&#34;
+                </p>
+              </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-light-outline-variant/50">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Submission Timestamp</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 9:14 AM</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original GPS Coordinates</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">20.3533° N, 85.8266° E</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original Reported Location</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Patia Square, Nandankanan Rd, Ward 3, Bhubaneswar, Odisha</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- RIGHT PANEL – RESOLUTION EVIDENCE -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-teal-accent shrink-0" aria-hidden="true"></span>
+                  <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Department Resolution Evidence</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Resolution Claimed</span>
+              </header>
+
+              <!-- Large Resolution Photo with Zoom & Fullscreen Controls -->
+              <div class="relative rounded-md overflow-hidden border border-teal-accent/40 bg-light-surface-container-low">
+                <img id="resolution-img" src="https://lh3.googleusercontent.com/aida/ALJJyrD1IPnny2s2wJpaRKgCxzVAVhmbobcfmGsJEePGVzawEO8SvICJu6zszcmNghrcesejgmybbFXbJO_2CcCVqw0Jd9GP1i7O0hndA_ombySp0UL4LegSGqAUl5an602349gl1JUbyu8cwnycYJALZjhGIdV-z8HE0TFB_Xya2TRGYsyj6HM9qi7uKyTMD-2cQJRJzWYVQjhB-sMQoHN3b-54YujXmOL0Lrh0wMr54yelODhiz2SJWMLWZXD7EIQ3azb0" alt="Department submitted photograph of repaired road at Patia, Bhubaneswar" class="w-full h-72 sm:h-80 object-cover transition-transform duration-state-change origin-center">
+                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-light-surface-container-lowest/95 border border-light-outline-variant/60 rounded-DEFAULT p-1 shadow-sm">
+                  <button type="button" data-zoom-target="resolution-img" data-zoom-dir="out" aria-label="Zoom out resolution photo" class="p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">zoom_out</span>
+                  </button>
+                  <button type="button" data-zoom-target="resolution-img" data-zoom-dir="in" aria-label="Zoom in resolution photo" class="p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">zoom_in</span>
+                  </button>
+                  <button type="button" data-fullscreen-src="../../images/pothole_repaired_after.jpg" data-fullscreen-title="Department Resolution Evidence — CE-2026-00124" aria-label="View resolution photo fullscreen" class="p-1.5 rounded-sm text-light-primary hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">fullscreen</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Resolution Description -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/40 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Department Resolution Description</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Excavated loose asphalt perimeter, compacted 150mm aggregate sub-base, and applied hot-mix bituminous patch rolled flush with existing carriageway.&#34;
+                </p>
+              </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-light-outline-variant/50">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Evidence Timestamp</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Nov 24, 2026 · 1:42 PM</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Evidence GPS Coordinates</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">20.3534° N, 85.8267° E</span>
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Department &amp; Submitting Officer</span>
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Public Works Dept · Eng. Rajesh Patnaik (ID: PWD-BBSR-118)</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- INTERACTIVE BEFORE / AFTER COMPARISON SLIDER -->
+        <section aria-label="Before and After Comparison Slider" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Interactive Before / After Alignment Slider</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Drag the divider to compare road surface alignment and landmark continuity</p>
+            </div>
+            <span id="slider-percent-label" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">50% Split</span>
+          </header>
+
+          <div id="comparison-box" class="relative w-full h-64 sm:h-80 rounded-md overflow-hidden border border-light-outline-variant/60 select-none bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1IPnny2s2wJpaRKgCxzVAVhmbobcfmGsJEePGVzawEO8SvICJu6zszcmNghrcesejgmybbFXbJO_2CcCVqw0Jd9GP1i7O0hndA_ombySp0UL4LegSGqAUl5an602349gl1JUbyu8cwnycYJALZjhGIdV-z8HE0TFB_Xya2TRGYsyj6HM9qi7uKyTMD-2cQJRJzWYVQjhB-sMQoHN3b-54YujXmOL0Lrh0wMr54yelODhiz2SJWMLWZXD7EIQ3azb0" alt="After repair view" class="absolute inset-0 w-full h-full object-cover">
+            <div id="before-clip" class="absolute inset-y-0 left-0 overflow-hidden" style="width: 50%;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdVpeiuA9bWGF-2qNp8ex3YXJQqbrUcq3Mxzp28sSpuNN2QSSdaR0qk7XOJVuLEtbxoZLY7qPA94_QnrpayCd6kvv_KaifYOqu_bfH9XAGYTkuC3S_-6OdAJ8mxMYR8RjQG5JBeYRnCkJnXp_b8T663txxHw3LOaX2OuUaEt6EJJhoadW1G0k8IKnFzhJ1eydJW-lFxenhOj2LSeibJFyMfDbQ1VRaj-nIxPBUp56J700H3QRScj8" alt="Before repair view" class="w-full h-full object-cover max-w-none" style="width: 100%; height: 100%;">
+            </div>
+            <div id="slider-divider" class="absolute inset-y-0 w-0.5 bg-light-on-primary shadow-md pointer-events-none" style="left: 50%;">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary border-2 border-light-on-primary shadow-md flex items-center justify-center absolute top-1/2 -translate-y-1/2 -translate-x-1/2">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">compare_arrows</span>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-inverse-surface/90 text-light-inverse-on-surface font-label text-label-sm">BEFORE · Nov 18</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-sm bg-on-success-container/90 text-on-success font-label text-label-sm">AFTER · Nov 24</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Before</span>
+            <input id="compare-range" type="range" min="5" max="95" value="50" aria-label="Before and after image comparison slider" class="w-full accent-light-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-electric-blue/20">
+            <span class="font-label text-label-sm text-on-success-container whitespace-nowrap" data-design-text-token="label-sm">After</span>
+          </div>
+        </section>
+
+        <!-- 3. LOCATION VERIFICATION + 6. AUDIT TRAIL (2-column split) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- LOCATION VERIFICATION (7 cols) -->
+          <section aria-label="Location Verification" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Location &amp; GPS Verification</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cross-check citizen report coordinates against department EXIF telemetry</p>
+                </div>
+                <span class="self-start sm:self-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pin_drop</span>
+                  14.2m Delta · Within 25m Tolerance
+                </span>
+              </header>
+
+              <!-- Realistic SVG Map Preview -->
+              <div class="relative rounded-md border border-light-outline-variant/60 bg-light-surface-container-low overflow-hidden h-48">
+                <svg viewBox="0 0 600 200" class="w-full h-full" role="img" aria-label="Map comparing original report GPS pin and resolution evidence GPS pin in Patia">
+                  <rect width="600" height="200" fill="#EFF4FF"></rect>
+                  <!-- Street Grid -->
+                  <path d="M0 60 L600 60 M0 135 L600 135 M150 0 L150 200 M320 0 L320 200 M480 0 L480 200" stroke="#DCE9FF" stroke-width="6"></path>
+                  <path d="M80 200 L260 0" stroke="#D3E4FE" stroke-width="10"></path>
+                  <!-- 25m Tolerance Circle -->
+                  <circle cx="310" cy="98" r="42" fill="#CCFBF1" fill-opacity="0.45" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                  <!-- Distance Line -->
+                  <line x1="296" y1="102" x2="324" y2="92" stroke="#160084" stroke-width="2" stroke-dasharray="3 2"></line>
+                  <!-- Original Pin -->
+                  <circle cx="296" cy="102" r="7" fill="#BA1A1A" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <!-- Resolution Pin -->
+                  <circle cx="324" cy="92" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"></circle>
+                  <!-- Labels -->
+                  <text x="195" y="106" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#93000A">Original Pin</text>
+                  <text x="336" y="96" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#115E59">Resolution Pin</text>
+                  <text x="275" y="158" font-family="JetBrains Mono, monospace" font-size="11" fill="#0B1C30">Patia Square · 14.2m delta</text>
+                </svg>
+              </div>
+
+              <!-- Location Comparison Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant/40 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">Original Report Location</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Patia Square, Main Rd, Ward 3</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20.3533° N, 85.8266° E</span>
+                </div>
+                <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant/40 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Resolution Evidence Location</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Patia Square Bus Bay, Ward 3</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20.3534° N, 85.8267° E</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mismatch Policy Notice -->
+            <div class="p-3 rounded-md bg-warning-container/50 border border-warning/30 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-body-lg text-on-warning-container shrink-0 mt-0.5" aria-hidden="true">policy</span>
+              <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm">
+                <strong>Mismatch Policy:</strong> Any coordinate delta exceeding 50m triggers a mandatory Location Mismatch flag and blocks remote approval. Current delta: <strong>14.2 meters</strong> (Pass).
+              </p>
+            </div>
+          </section>
+
+          <!-- 6. AUDIT TRAIL (5 cols) -->
+          <section aria-label="Case Audit Trail" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-4">
+              <header class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Case Audit Trail</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Immutable chain of custody for CE-2026-00124</p>
+              </header>
+
+              <ol class="flex flex-col gap-3.5">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-light-surface-container-low text-light-primary inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">person</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Citizen reported the issue</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 9:14 AM</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-light-surface-container-low text-light-primary inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">admin_panel_settings</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Admin reviewed the complaint</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 11:05 AM · Elena Rostova</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-light-surface-container-low text-light-primary inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">engineering</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Department was assigned</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 11:30 AM · Public Works</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-info-container text-on-info-container inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload_file</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Department submitted resolution evidence</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 24, 2026 · 1:42 PM · Resolution Claimed</span>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+                  </span>
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Verifier received the assignment</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 24, 2026 · 2:10 PM · Dr. Ananya Mohanty</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        <!-- 4. VERIFICATION CHECKLIST + 5. VERIFICATION DECISION PANEL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- 4. INTERACTIVE VERIFICATION CHECKLIST (7 cols) -->
+          <section aria-label="Verification Checklist" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mandatory Verification Checklist</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">All 5 audit checks must be completed before approving resolution</p>
+              </div>
+              <span id="checklist-progress" class="self-start sm:self-auto px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-primary font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">0 / 5 Completed</span>
+            </header>
+
+            <div class="flex flex-col gap-3" id="checklist-items">
+              <!-- Q1 -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1. Does the submitted photograph show the same physical location?</span>
+                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Question 1">
+                  <button type="button" data-q="q1" data-val="Yes" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Yes</button>
+                  <button type="button" data-q="q1" data-val="No" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">No</button>
+                  <button type="button" data-q="q1" data-val="Inspect" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low whitespace-nowrap">Needs Inspection</button>
+                </div>
+              </div>
+
+              <!-- Q2 -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2. Is the original reported problem identifiable?</span>
+                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Question 2">
+                  <button type="button" data-q="q2" data-val="Yes" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Yes</button>
+                  <button type="button" data-q="q2" data-val="No" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">No</button>
+                  <button type="button" data-q="q2" data-val="Inspect" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low whitespace-nowrap">Needs Inspection</button>
+                </div>
+              </div>
+
+              <!-- Q3 -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">3. Has the reported problem actually been addressed?</span>
+                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Question 3">
+                  <button type="button" data-q="q3" data-val="Yes" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Yes</button>
+                  <button type="button" data-q="q3" data-val="No" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">No</button>
+                  <button type="button" data-q="q3" data-val="Inspect" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low whitespace-nowrap">Needs Inspection</button>
+                </div>
+              </div>
+
+              <!-- Q4 -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">4. Is the resolution evidence sufficiently recent?</span>
+                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Question 4">
+                  <button type="button" data-q="q4" data-val="Yes" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Yes</button>
+                  <button type="button" data-q="q4" data-val="No" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">No</button>
+                  <button type="button" data-q="q4" data-val="Inspect" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low whitespace-nowrap">Needs Inspection</button>
+                </div>
+              </div>
+
+              <!-- Q5 -->
+              <div class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">5. Is any damage or problem still visible?</span>
+                <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Question 5">
+                  <button type="button" data-q="q5" data-val="Yes" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">Yes</button>
+                  <button type="button" data-q="q5" data-val="No" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low">No</button>
+                  <button type="button" data-q="q5" data-val="Inspect" class="chk-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm cursor-pointer hover:bg-light-surface-container-low whitespace-nowrap">Needs Inspection</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. VERIFICATION DECISION PANEL (5 cols) -->
+          <section aria-label="Verification Decision Panel" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Independent Verification Decision</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your decision is permanently logged to the public accountability ledger</p>
+            </header>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="verifier-comment" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Verification Comment (Required)</label>
+              <textarea id="verifier-comment" rows="3" placeholder="Document your evidence findings, surface quality, or reason for rejection/inspection..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface p-3 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <!-- GREEN: APPROVE AS VERIFIED RESOLVED (disabled until checklist + comment completed) -->
+              <button id="btn-approve" type="button" disabled data-decision="APPROVE AS VERIFIED RESOLVED" data-desc="The problem has genuinely been resolved." class="decision-btn w-full p-3.5 rounded-DEFAULT bg-success text-on-success disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant disabled:border disabled:border-light-outline-variant disabled:cursor-not-allowed text-left flex items-start gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+                <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <span class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">APPROVE AS VERIFIED RESOLVED</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">The problem has genuinely been resolved.</span>
+                </span>
+              </button>
+              <p id="approve-lock-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Complete all 5 checklist items and enter a comment to unlock approval.</p>
+
+              <!-- RED: REJECT AND REOPEN -->
+              <button id="btn-reject" type="button" data-decision="REJECT AND REOPEN" data-desc="The problem remains unresolved or the evidence is insufficient." class="decision-btn w-full p-3.5 rounded-DEFAULT bg-light-error text-light-on-error text-left flex items-start gap-3 transition-opacity hover:opacity-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+                <span class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">REJECT AND REOPEN</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">The problem remains unresolved or the evidence is insufficient.</span>
+                </span>
+              </button>
+
+              <!-- ORANGE: REQUEST FIELD INSPECTION -->
+              <button id="btn-inspect" type="button" data-decision="REQUEST FIELD INSPECTION" data-desc="Physical verification is required before making a decision." class="decision-btn w-full p-3.5 rounded-DEFAULT bg-warning text-on-warning text-left flex items-start gap-3 transition-opacity hover:opacity-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+                <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">directions_walk</span>
+                <span class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">REQUEST FIELD INSPECTION</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Physical verification is required before making a decision.</span>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE VIEWER MODAL -->
+  <div id="fullscreen-modal" class="fixed inset-0 z-50 bg-light-scrim/80 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="fullscreen-modal-title">
+    <div class="bg-light-surface-container-lowest rounded-lg max-w-4xl w-full overflow-hidden shadow-xl flex flex-col">
+      <div class="px-5 py-3.5 border-b border-light-outline-variant/60 flex items-center justify-between gap-4">
+        <h3 id="fullscreen-modal-title" class="font-headline text-title-md text-light-on-surface">Evidence Preview</h3>
+        <button id="close-fullscreen-btn" type="button" aria-label="Close fullscreen preview" class="p-1.5 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-4 bg-light-surface flex items-center justify-center">
+        <img id="fullscreen-modal-img" src alt="Full resolution evidence" class="max-h-[768px] w-auto rounded-md object-contain" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      </div>
+    </div>
+  </div>
+
+  <!-- DECISION CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-light-scrim/50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">CE-2026-00124 · Confirm Verdict</span>
+        <h3 id="confirm-modal-title" class="font-headline text-headline-sm text-light-on-surface">Confirm Verification Decision</h3>
+      </div>
+      <p id="confirm-modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant/50 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Recorded Comment</span>
+        <p id="confirm-modal-comment" class="font-body text-body-sm text-light-on-surface italic"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancel-confirm-btn" type="button" class="px-4 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">Cancel</button>
+        <button id="submit-confirm-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue">Confirm &amp; Record Decision</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile sidebar toggle
+      const sidebar = document.getElementById('verifier-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Zoom controls
+      const zoomState = { 'original-img': 1, 'resolution-img': 1 };
+      document.querySelectorAll('[data-zoom-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-zoom-target');
+          const dir = btn.getAttribute('data-zoom-dir');
+          const img = document.getElementById(id);
+          if (!img) return;
+          zoomState[id] = dir === 'in' ? Math.min(2, zoomState[id] + 0.25) : Math.max(1, zoomState[id] - 0.25);
+          img.style.transform = 'scale(' + zoomState[id] + ')';
+        });
+      });
+
+      // Fullscreen modal
+      const fsModal = document.getElementById('fullscreen-modal');
+      const fsImg = document.getElementById('fullscreen-modal-img');
+      const fsTitle = document.getElementById('fullscreen-modal-title');
+      document.querySelectorAll('[data-fullscreen-src]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          fsImg.src = btn.getAttribute('data-fullscreen-src');
+          fsTitle.textContent = btn.getAttribute('data-fullscreen-title');
+          fsModal.classList.remove('hidden');
+          fsModal.classList.add('flex');
+        });
+      });
+      document.getElementById('close-fullscreen-btn').addEventListener('click', function () {
+        fsModal.classList.add('hidden');
+        fsModal.classList.remove('flex');
+      });
+
+      // Before / After Slider
+      const range = document.getElementById('compare-range');
+      const clip = document.getElementById('before-clip');
+      const divider = document.getElementById('slider-divider');
+      const pctLabel = document.getElementById('slider-percent-label');
+      if (range) {
+        range.addEventListener('input', function () {
+          const v = range.value + '%';
+          clip.style.width = v;
+          divider.style.left = v;
+          pctLabel.textContent = v + ' Split';
+        });
+      }
+
+      // Checklist & Approval Gating
+      const answers = {};
+      const progressEl = document.getElementById('checklist-progress');
+      const commentEl = document.getElementById('verifier-comment');
+      const approveBtn = document.getElementById('btn-approve');
+      const lockHint = document.getElementById('approve-lock-hint');
+
+      function updateApprovalGate() {
+        const count = Object.keys(answers).length;
+        progressEl.textContent = count + ' / 5 Completed';
+        const hasComment = commentEl.value.trim().length > 0;
+        const canApprove = count === 5 && hasComment;
+        approveBtn.disabled = !canApprove;
+        lockHint.textContent = canApprove
+          ? 'All mandatory checks & comment verified. Ready to approve.'
+          : 'Complete all 5 checklist items and enter a comment to unlock approval.';
+      }
+
+      document.querySelectorAll('.chk-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const q = btn.getAttribute('data-q');
+          const val = btn.getAttribute('data-val');
+          answers[q] = val;
+          document.querySelectorAll('.chk-btn[data-q="' + q + '"]').forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border-light-outline-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          updateApprovalGate();
+        });
+      });
+      commentEl.addEventListener('input', updateApprovalGate);
+
+      // Confirmation Modal
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmTitle = document.getElementById('confirm-modal-title');
+      const confirmDesc = document.getElementById('confirm-modal-desc');
+      const confirmComment = document.getElementById('confirm-modal-comment');
+
+      document.querySelectorAll('.decision-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          const commentText = commentEl.value.trim();
+          if (!commentText) {
+            commentEl.focus();
+            return;
+          }
+          confirmTitle.textContent = btn.getAttribute('data-decision');
+          confirmDesc.textContent = btn.getAttribute('data-desc');
+          confirmComment.textContent = '"' + commentText + '"';
+          confirmModal.classList.remove('hidden');
+          confirmModal.classList.add('flex');
+        });
+      });
+
+      document.getElementById('cancel-confirm-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+      document.getElementById('submit-confirm-btn').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Secure Login — Civic Eye</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'teal-accent': '#0D9488',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#160084',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F2798',
+        'light-on-primary-container': '#E2DFFF',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002B75',
+        'light-tertiary': '#005049',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F1',
+        'light-on-surface-variant': '#464553',
+        'light-outline': '#777584',
+        'light-outline-variant': '#C8C4D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#24188E',
+        'dark-primary-container': '#2F2798',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00433D',
+        'dark-on-tertiary-container': '#B3FFF3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464553',
+        'dark-on-surface-variant': '#C8C4D5',
+        'dark-outline': '#918F9E',
+        'dark-outline-variant': '#464553',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5450BD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDE: Municipal Infrastructure Illustration & Authority -->
+    <section class="lg:col-span-6 bg-light-primary text-light-on-primary p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+      <!-- Top Brand Mark -->
+      <header class="flex items-center justify-between gap-3">
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-DEFAULT">
+          <div class="w-9 h-9 rounded-md bg-light-primary-container border border-light-on-primary/20 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-primary leading-none" data-design-text-token="headline-sm">Civic Eye</span>
+            <span class="font-label text-label-sm text-light-on-primary-container mt-0.5" data-design-text-token="label-sm">Admin Portal</span>
+          </div>
+        </a>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_lock</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Authorized Access</span>
+        </span>
+      </header>
+
+      <!-- Center City Infrastructure Illustration + Governance Copy -->
+      <div class="flex flex-col gap-6 max-w-lg mx-auto w-full my-auto">
+        <div class="rounded-lg overflow-hidden border border-light-on-primary/15 bg-light-primary-container shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADu8aYVIkVkDb9rsKpQxyKTgiW2n6NSgFSMkdNN5AX5lSRXc8nLuDh71SI_fORS49AnU_p3K5Eer5vOAaiLyfWYBrVJM61eCIV-3_P0Hox-_Ma6u3drL93MPnUVJKdPUmxSb4MkUuS3ZHUxJWkddm78pzb-uI5A7h9leKhcb-QaasEbdYlCJ0vAkg9s7mG_LzbQfPMaIdCol-9HRs5O8qxkWTVgD2bSnDmVm88EF54kAB-rQPoVQ0jviiRdPP4ZaccSQ" alt="Municipal operations command center with city map monitors, dispatch analytics screens, and city operations coordinators" class="w-full h-56 sm:h-64 object-cover">
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">Stewarding City Infrastructure.</h1>
+          <p class="font-body text-body-lg text-light-on-primary-container text-pretty" data-design-text-token="body-lg">
+            Centralized triage, departmental dispatch, and transparent resolution auditing for municipal operations teams.
+          </p>
+        </div>
+
+        <!-- Three Accountability Pillars -->
+        <ul class="flex flex-col gap-3 pt-1">
+          <li class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-primary-container text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Route citizen reports to city crews with SLA tracking.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-primary-container text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Review before-and-after evidence before closure.</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-light-primary-container text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Immutable audit logs for every status transition.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Compliance Line -->
+      <footer class="flex flex-wrap items-center justify-between gap-2 text-light-on-primary-container pt-4 border-t border-light-on-primary/15">
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">TLS 1.3 · SOC 2 Type II</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">City of San Francisco Operations</span>
+      </footer>
+    </section>
+
+    <!-- RIGHT SIDE: Enterprise Admin Authentication Form -->
+    <main id="top" class="lg:col-span-6 bg-light-surface p-6 sm:p-10 lg:p-12 flex flex-col justify-center items-center">
+      <div class="w-full max-w-md flex flex-col gap-6">
+
+        <!-- Elevated Auth Card -->
+        <section aria-label="Administrator Sign In" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+
+          <!-- Card Header -->
+          <header class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/50">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+                <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Civic Eye Admin</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">v2.4 Ops</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">Administrator Sign In</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Enter your municipal email or official ID to access the operations console.
+            </p>
+          </header>
+
+          <!-- Login Form -->
+          <form id="admin-login-form" class="flex flex-col gap-4" novalidate>
+
+            <!-- Email / Official ID -->
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email or Official ID</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">badge</span>
+                <input id="admin-identifier" type="text" autocomplete="username" placeholder="elena.rostova@sf.gov or CE-ADM-0412" required class="w-full pl-10 pr-3.5 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5 w-full">
+              <label for="admin-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+                <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required class="w-full pl-10 pr-11 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none transition-colors duration-state-change">
+                <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue cursor-pointer">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember me & Forgot password -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="remember-me" type="checkbox" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Remember this device (12h)</span>
+              </label>
+
+              <a href="#forgot-password" id="forgot-password-link" class="font-label text-label-md text-light-secondary hover:text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm whitespace-nowrap" data-design-text-token="label-md">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Inline Status / Validation Message -->
+            <div id="login-feedback" role="status" aria-live="polite" class="hidden items-center gap-2 px-3.5 py-2.5 rounded-DEFAULT bg-success-container text-on-success-container">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <span id="login-feedback-text" class="font-label text-label-md" data-design-text-token="label-md">Credentials verified. Redirecting to Admin Overview...</span>
+            </div>
+
+            <!-- Secure Login Button -->
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 active:scale-95 transition-colors duration-state-change ease-state-change shadow-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Secure Login</span>
+            </button>
+
+          </form>
+
+          <!-- Security Notice -->
+          <aside aria-label="Security Notice" class="bg-light-surface-container-low border border-light-outline-variant/70 rounded-md p-3.5 flex items-start gap-3">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Security Notice</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Restricted to authorized municipal staff. Sessions are encrypted, MFA-enforced, and recorded in the public accountability audit log.
+              </p>
+            </div>
+          </aside>
+
+        </section>
+
+        <!-- Support Footer -->
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Need access? Contact Municipal IT Security · Ext. 4400
+        </p>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const passwordInput = document.getElementById('admin-password');
+      const form = document.getElementById('admin-login-form');
+      const identifierInput = document.getElementById('admin-identifier');
+      const feedback = document.getElementById('login-feedback');
+      const feedbackText = document.getElementById('login-feedback-text');
+      const forgotLink = document.getElementById('forgot-password-link');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      }
+
+      function showFeedback(message, isError) {
+        if (!feedback || !feedbackText) return;
+        feedbackText.textContent = message;
+        feedback.classList.remove('hidden', 'bg-success-container', 'text-on-success-container', 'bg-light-error-container', 'text-light-on-error-container');
+        feedback.classList.add('flex');
+        if (isError) {
+          feedback.classList.add('bg-light-error-container', 'text-light-on-error-container');
+        } else {
+          feedback.classList.add('bg-success-container', 'text-on-success-container');
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const idVal = identifierInput ? identifierInput.value.trim() : '';
+          const pwVal = passwordInput ? passwordInput.value.trim() : '';
+          if (!idVal || !pwVal) {
+            showFeedback('Please enter both your official ID and password.', true);
+            return;
+          }
+          showFeedback('Credentials verified. Redirecting to Admin Overview...', false);
+        });
+      }
+
+      if (forgotLink) {
+        forgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showFeedback('Password reset requests must be verified via Municipal IT SSO.', false);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Management — Civic Eye Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'teal-accent': '#0D9488',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#160084',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F2798',
+        'light-on-primary-container': '#E2DFFF',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002B75',
+        'light-tertiary': '#005049',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F1',
+        'light-on-surface-variant': '#464553',
+        'light-outline': '#777584',
+        'light-outline-variant': '#C8C4D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#24188E',
+        'dark-primary-container': '#2F2798',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00433D',
+        'dark-on-tertiary-container': '#B3FFF3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464553',
+        'dark-on-surface-variant': '#C8C4D5',
+        'dark-outline': '#918F9E',
+        'dark-outline-variant': '#464553',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5450BD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-scrim/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR (Shared Admin Portal Shell) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-5">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <a href="#top" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-DEFAULT">
+            <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-light-on-surface leading-none" data-design-text-token="headline-sm">Civic Eye</span>
+              <span class="font-label text-label-sm text-light-secondary mt-0.5" data-design-text-token="label-sm">Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-drawer-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <a href="#all-complaints" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">inbox</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">All Complaints</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1,482</span>
+          </a>
+
+          <a href="#pending-review" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">pending_actions</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Pending Review</span>
+            </div>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-error text-light-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">14</span>
+            </span>
+          </a>
+
+          <a href="#department-assignments" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Department Assignments</span>
+          </a>
+
+          <a href="#resolution-evidence" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Resolution Evidence</span>
+          </a>
+
+          <a href="#verification" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Verification</span>
+            </div>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">9</span>
+            </span>
+          </a>
+
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Analytics</span>
+          </a>
+
+          <a href="#user-management" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">User Management</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin Profile Footer -->
+      <div class="p-4 border-t border-light-outline-variant/60">
+        <div class="flex items-center gap-3 p-2 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhwyVCFRh0Bo2n_VoqoZpzkb84646ADv7cKJ1opx2w5U6HXTPOxKpnq_18hspTRiMcDl4KTBjhuuq33puch3F7sgf-2BHEVMWdBYdwC8WZJYmXXsvp-aCt9EgWWt-KWaPLuqnKblmtt6XIRJQeCGi4Y78Sr6Ws7cfMOFYBF02xStIBOIwzJN9KsxYzt2bO2RG4cYPBGT8m3uQ4OXU0WSCKJWNjiUzlpYeJ579nfO8CG_aGByRIag" alt="Elena Rostova" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant/50 shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Elena Rostova</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">City Ops Lead · SF</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button id="open-drawer-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Search -->
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="verif-search-input" type="search" placeholder="Search verification queue by ID, verifier, or street..." aria-label="Search verification queue" class="w-full pl-10 pr-4 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant/70 text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:bg-light-surface-container-lowest focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none transition-colors duration-state-change">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden sm:block">
+            <label for="department-select" class="sr-only">Filter by municipal department</label>
+            <select id="department-select" class="appearance-none pl-3.5 pr-9 py-1.5 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 font-label text-label-md focus:outline-none focus:ring-2 focus:ring-electric-blue cursor-pointer">
+              <option value="all">All Departments</option>
+              <option value="Public Works">Public Works</option>
+              <option value="Electrical Grid">Electrical Grid</option>
+              <option value="Water &amp; Sewer">Water &amp; Sewer</option>
+              <option value="Sanitation Dept">Sanitation Dept</option>
+            </select>
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">expand_more</span>
+          </div>
+
+          <!-- Notifications -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open admin notifications (4 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 inline-block w-2.5 h-2.5 rounded-full bg-light-error ring-2 ring-light-surface-container-lowest"></span>
+          </button>
+
+          <!-- Admin Profile -->
+          <button type="button" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhwyVCFRh0Bo2n_VoqoZpzkb84646ADv7cKJ1opx2w5U6HXTPOxKpnq_18hspTRiMcDl4KTBjhuuq33puch3F7sgf-2BHEVMWdBYdwC8WZJYmXXsvp-aCt9EgWWt-KWaPLuqnKblmtt6XIRJQeCGi4Y78Sr6Ws7cfMOFYBF02xStIBOIwzJN9KsxYzt2bO2RG4cYPBGT8m3uQ4OXU0WSCKJWNjiUzlpYeJ579nfO8CG_aGByRIag" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover">
+            <span class="hidden md:inline font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Elena R.</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant hidden md:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="top" class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Verification Management</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Assign independent verifiers, schedule field inspections, and audit disputed resolution claims before final closure.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="#assign-verifier-panel" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue focus-visible:ring-offset-2 transition-colors shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Assign Verifier</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 SUMMARY KPI CARDS -->
+        <section aria-label="Verification Queue Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Pending Assignment</span>
+              <span class="w-7 h-7 rounded-DEFAULT bg-warning-container text-on-warning-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">hourglass_empty</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">9</span>
+              <span class="font-label text-label-sm text-on-warning-container tabular-nums whitespace-nowrap" data-design-text-token="label-sm">4 &gt; 48h SLA</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Assigned Audits</span>
+              <span class="w-7 h-7 rounded-DEFAULT bg-info-container text-on-info-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment_turned_in</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">24</span>
+              <span class="font-label text-label-sm text-on-info-container tabular-nums whitespace-nowrap" data-design-text-token="label-sm">11 field visits</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-error/35 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Rejected / Disputed</span>
+              <span class="w-7 h-7 rounded-DEFAULT bg-light-error-container text-light-on-error-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">gpp_bad</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">6</span>
+              <span class="font-label text-label-sm text-light-error tabular-nums whitespace-nowrap" data-design-text-token="label-sm">3 escalated</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Completed Audits</span>
+              <span class="w-7 h-7 rounded-DEFAULT bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1,203</span>
+              <span class="font-label text-label-sm text-on-success-container tabular-nums whitespace-nowrap" data-design-text-token="label-sm">94.2% pass</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- VERIFICATION QUEUE TABLE -->
+        <section aria-label="Complaints Waiting for Verification" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg shadow-sm flex flex-col">
+          <div class="p-5 border-b border-light-outline-variant/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Verification Queue</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Independent audit assignments and field inspection status</p>
+            </div>
+
+            <!-- Filter Tabs: Pending, Assigned, Rejected, Completed -->
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter verifications by status">
+              <button type="button" data-verif-filter="all" class="verif-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors cursor-pointer">
+                <span data-design-text-token="label-md">All</span>
+              </button>
+              <button type="button" data-verif-filter="Pending" class="verif-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors cursor-pointer">
+                <span data-design-text-token="label-md">Pending</span>
+              </button>
+              <button type="button" data-verif-filter="Assigned" class="verif-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors cursor-pointer">
+                <span data-design-text-token="label-md">Assigned</span>
+              </button>
+              <button type="button" data-verif-filter="Rejected" class="verif-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors cursor-pointer">
+                <span data-design-text-token="label-md">Rejected</span>
+              </button>
+              <button type="button" data-verif-filter="Completed" class="verif-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors cursor-pointer">
+                <span data-design-text-token="label-md">Completed</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1080px]">
+              <thead>
+                <tr class="bg-light-surface-container-low/80 border-b border-light-outline-variant/60">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Complaint ID</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Issue Title</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Location</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Department</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Evidence Date</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Method</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Assigned Verifier</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Status</th>
+                  <th scope="col" class="py-3 pl-3 pr-4 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant/50">
+
+                <!-- Row 1: Pending -->
+                <tr class="verif-row hover:bg-light-surface-container-low/50 transition-colors" data-status="Pending" data-dept="Public Works">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4814</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Deep pothole near bus lane</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">4th &amp; Pine · Midtown</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Public Works</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 24, 2026</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Field Inspection</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Unassigned</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="Assign authorized verifier" aria-label="Assign verifier for CE-2026-4814" data-verif-toast="Assigned Dr. Priya Nair to audit CE-2026-4814." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                      </button>
+                      <button type="button" title="Schedule field inspection" aria-label="Schedule field inspection for CE-2026-4814" data-verif-toast="Scheduled field inspection for CE-2026-4814 (Nov 25, 9:00 AM)." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-secondary hover:bg-info-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                      </button>
+                      <button type="button" title="Review verification history" aria-label="Review history for CE-2026-4814" data-verif-toast="Loaded verification audit trail for CE-2026-4814." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Assigned -->
+                <tr class="verif-row hover:bg-light-surface-container-low/50 transition-colors" data-status="Assigned" data-dept="Electrical Grid">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4809</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Crosswalk streetlight outage</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Oakwood &amp; 9th · SoMa</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Electrical Grid</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 23, 2026</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Photo + EXIF Audit</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Dr. Priya Nair</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">Assigned</span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="Schedule field inspection" aria-label="Schedule field inspection for CE-2026-4809" data-verif-toast="Scheduled night illumination check for CE-2026-4809." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-secondary hover:bg-info-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                      </button>
+                      <button type="button" title="Review verification history" aria-label="Review history for CE-2026-4809" data-verif-toast="Loaded verification audit trail for CE-2026-4809." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      </button>
+                      <button type="button" title="Escalate disputed case" aria-label="Escalate CE-2026-4809" data-verif-toast="Escalated CE-2026-4809 to Senior Audit Panel." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">priority_high</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Rejected / Disputed -->
+                <tr class="verif-row hover:bg-light-surface-container-low/50 transition-colors" data-status="Rejected" data-dept="Water &amp; Sewer">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4796</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Storm drain backed up at curb</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Valencia &amp; 18th · Mission</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Water &amp; Sewer</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 22, 2026</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Dual-Verifier Panel</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Samir Patel</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Rejected</span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="Escalate disputed case" aria-label="Escalate disputed CE-2026-4796" data-verif-toast="Escalated disputed case CE-2026-4796 to Municipal Ombudsman." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">priority_high</span>
+                      </button>
+                      <button type="button" title="Schedule field inspection" aria-label="Schedule field inspection for CE-2026-4796" data-verif-toast="Scheduled joint field inspection for disputed CE-2026-4796." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-secondary hover:bg-info-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                      </button>
+                      <button type="button" title="Review verification history" aria-label="Review history for CE-2026-4796" data-verif-toast="Loaded rejection &amp; dispute history for CE-2026-4796." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Completed -->
+                <tr class="verif-row hover:bg-light-surface-container-low/50 transition-colors" data-status="Completed" data-dept="Sanitation Dept">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4808</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Overflowing alley dumpsters</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Mission &amp; 22nd · Mission</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Sanitation Dept</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 21, 2026</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Citizen Geo-Audit</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Clara Lin</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="Review verification history" aria-label="Review history for CE-2026-4808" data-verif-toast="Loaded signed audit certificate for CE-2026-4808." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Pending -->
+                <tr class="verif-row hover:bg-light-surface-container-low/50 transition-colors" data-status="Pending" data-dept="Public Works">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4788</td>
+                  <td class="py-3.5 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Cracked sidewalk hazard</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Hayes &amp; Gough · Hayes Valley</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Public Works</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 20, 2026</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Field Inspection</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Unassigned</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="Assign authorized verifier" aria-label="Assign verifier for CE-2026-4788" data-verif-toast="Assigned Clara Lin to audit CE-2026-4788." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                      </button>
+                      <button type="button" title="Schedule field inspection" aria-label="Schedule field inspection for CE-2026-4788" data-verif-toast="Scheduled field inspection for CE-2026-4788." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-secondary hover:bg-info-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                      </button>
+                      <button type="button" title="Review verification history" aria-label="Review history for CE-2026-4788" data-verif-toast="Loaded verification audit trail for CE-2026-4788." class="verif-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BOTTOM SECTION: ASSIGN VERIFIER / FIELD INSPECTION + AUDIT HISTORY -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left: Assign Verifier & Schedule Field Inspection (6 cols) -->
+          <section id="assign-verifier-panel" aria-label="Assign Verifier and Schedule Inspection" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col gap-4">
+            <header>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Assign Verifier &amp; Field Inspection</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dispatch an independent auditor or schedule an on-site check</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Complaint ID</span>
+                <select id="assign-complaint-id" class="w-full px-3.5 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                  <option value="CE-2026-4814">CE-2026-4814 (4th &amp; Pine)</option>
+                  <option value="CE-2026-4788">CE-2026-4788 (Hayes &amp; Gough)</option>
+                  <option value="CE-2026-4796">CE-2026-4796 (Disputed)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Authorized Verifier</span>
+                <select id="assign-verifier-name" class="w-full px-3.5 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                  <option value="Dr. Priya Nair (Independent Auditor)">Dr. Priya Nair (Independent Auditor)</option>
+                  <option value="Samir Patel (Civil Inspector)">Samir Patel (Civil Inspector)</option>
+                  <option value="Clara Lin (Community Verifier)">Clara Lin (Community Verifier)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Verification Method</span>
+                <select id="assign-method" class="w-full px-3.5 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                  <option value="Field Inspection">Field Inspection (On-Site)</option>
+                  <option value="Photo + EXIF Audit">Photo + EXIF Audit</option>
+                  <option value="Dual-Verifier Panel">Dual-Verifier Panel</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Inspection Date</span>
+                <input id="assign-date" type="date" value="2026-11-25" class="w-full px-3.5 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-mono text-mono-sm focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="confirm-assign-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-md">Assign &amp; Schedule Inspection</span>
+              </button>
+              <button id="escalate-dispute-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-error-container text-light-on-error-container hover:bg-light-error hover:text-light-on-error font-label text-label-md transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+                <span data-design-text-token="label-md">Escalate Disputed Case</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Right: Transparent Verification History & Audit Log (6 cols) -->
+          <section aria-label="Verification History and Audit Log" class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Verification History</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Immutable audit trail of assignments and escalations</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Audit-Logged</span>
+            </header>
+
+            <ul id="verif-audit-log" class="flex flex-col divide-y divide-light-outline-variant/50">
+              <li class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Samir Patel · Rejected CE-2026-4796</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 24 · 3:12 PM</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Storm drain grate still obstructed in field photo; flagged for dual-verifier escalation.
+                </p>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Elena Rostova · Assigned CE-2026-4809</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 24 · 1:45 PM</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Routed to Dr. Priya Nair for Photo + EXIF Audit following Electrical Grid submission.
+                </p>
+              </li>
+
+              <li class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Clara Lin · Completed CE-2026-4808</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 23 · 5:20 PM</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Citizen geo-audit passed (3/3 confirmations); issue closed as Verified Resolved.
+                </p>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Action Toast Feedback -->
+  <div id="admin-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface shadow-lg">
+    <span class="material-symbols-outlined text-title-md text-teal-accent" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Verification updated</span>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const openBtn = document.getElementById('open-drawer-btn');
+      const closeBtn = document.getElementById('close-drawer-btn');
+
+      function openDrawer() {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeDrawer() {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Filter tabs & search
+      const filterBtns = document.querySelectorAll('.verif-filter-btn');
+      const searchInput = document.getElementById('verif-search-input');
+      const deptSelect = document.getElementById('department-select');
+      const rows = document.querySelectorAll('.verif-row');
+      let activeStatus = 'all';
+
+      function applyFilters() {
+        const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const dept = deptSelect ? deptSelect.value : 'all';
+        rows.forEach((row) => {
+          const st = row.getAttribute('data-status');
+          const d = row.getAttribute('data-dept');
+          const text = row.textContent.toLowerCase();
+          const show = (activeStatus === 'all' || st === activeStatus) && (dept === 'all' || d === dept) && (!q || text.includes(q));
+          row.classList.toggle('hidden', !show);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatus = btn.getAttribute('data-verif-filter');
+          filterBtns.forEach((b) => {
+            const sel = b === btn;
+            b.classList.toggle('bg-light-primary', sel);
+            b.classList.toggle('text-light-on-primary', sel);
+            b.classList.toggle('bg-light-surface-container-low', !sel);
+            b.classList.toggle('text-light-on-surface-variant', !sel);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (deptSelect) deptSelect.addEventListener('change', applyFilters);
+
+      // Toast & Live Audit Log
+      const toast = document.getElementById('admin-toast');
+      const toastText = document.getElementById('admin-toast-text');
+      const auditLog = document.getElementById('verif-audit-log');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      function addAuditItem(title, desc) {
+        if (!auditLog) return;
+        const li = document.createElement('li');
+        li.className = 'py-3 first:pt-0 last:pb-0 flex flex-col gap-1';
+        li.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="font-label text-label-md text-light-on-surface">' + title + '</span>' +
+          '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Just now</span>' +
+          '</div>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">' + desc + '</p>';
+        auditLog.prepend(li);
+      }
+
+      document.querySelectorAll('.verif-action-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(btn.getAttribute('data-verif-toast') || 'Action recorded.');
+        });
+      });
+
+      const confirmBtn = document.getElementById('confirm-assign-btn');
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+          const cid = document.getElementById('assign-complaint-id').value;
+          const ver = document.getElementById('assign-verifier-name').value;
+          const meth = document.getElementById('assign-method').value;
+          const dt = document.getElementById('assign-date').value;
+          addAuditItem('Elena Rostova · Scheduled ' + cid, 'Assigned ' + ver + ' (' + meth + ') for ' + dt + '.');
+          showToast('Assigned ' + ver + ' to ' + cid + ' for ' + dt + '.');
+        });
+      }
+
+      const escalateBtn = document.getElementById('escalate-dispute-btn');
+      if (escalateBtn) {
+        escalateBtn.addEventListener('click', () => {
+          const cid = document.getElementById('assign-complaint-id').value;
+          addAuditItem('Elena Rostova · Escalated ' + cid, 'Flagged disputed verification for Senior Audit Panel review.');
+          showToast('Escalated ' + cid + ' to Senior Audit Panel.');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

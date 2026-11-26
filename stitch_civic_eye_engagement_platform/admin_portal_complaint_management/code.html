@@ -1,0 +1,975 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Management — Civic Eye Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#0066FF',
+        'teal-accent': '#0D9488',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#160084',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2F2798',
+        'light-on-primary-container': '#E2DFFF',
+        'light-secondary': '#0050CC',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002B75',
+        'light-tertiary': '#005049',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#003732',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F1',
+        'light-on-surface-variant': '#464553',
+        'light-outline': '#777584',
+        'light-outline-variant': '#C8C4D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#0B1C30',
+        'light-scrim': '#0B1C30',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#24188E',
+        'dark-primary-container': '#2F2798',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#B3C5FF',
+        'dark-on-secondary': '#002B75',
+        'dark-secondary-container': '#003FA4',
+        'dark-on-secondary-container': '#DAE1FF',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#00433D',
+        'dark-on-tertiary-container': '#B3FFF3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#000F21',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464553',
+        'dark-on-surface-variant': '#C8C4D5',
+        'dark-outline': '#918F9E',
+        'dark-outline-variant': '#464553',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5450BD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-scrim/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-lowest border-r border-light-outline-variant/60 flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-5">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <a href="#top" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-DEFAULT">
+            <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-light-on-surface leading-none" data-design-text-token="headline-sm">Civic Eye</span>
+              <span class="font-label text-label-sm text-light-secondary mt-0.5" data-design-text-token="label-sm">Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-drawer-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <a href="#all-complaints" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inbox</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">All Complaints</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">1,482</span>
+          </a>
+
+          <a href="#pending-review" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">pending_actions</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Pending Review</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-error text-light-on-error tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">14</span>
+            </span>
+          </a>
+
+          <a href="#department-assignments" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Department Assignments</span>
+          </a>
+
+          <a href="#resolution-evidence" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Resolution Evidence</span>
+          </a>
+
+          <a href="#verification" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Verification</span>
+            </div>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-info-container text-on-info-container tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">9</span>
+            </span>
+          </a>
+
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Analytics</span>
+          </a>
+
+          <a href="#user-management" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">User Management</span>
+          </a>
+
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin Profile Footer -->
+      <div class="p-4 border-t border-light-outline-variant/60">
+        <div class="flex items-center gap-3 p-2 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhwyVCFRh0Bo2n_VoqoZpzkb84646ADv7cKJ1opx2w5U6HXTPOxKpnq_18hspTRiMcDl4KTBjhuuq33puch3F7sgf-2BHEVMWdBYdwC8WZJYmXXsvp-aCt9EgWWt-KWaPLuqnKblmtt6XIRJQeCGi4Y78Sr6Ws7cfMOFYBF02xStIBOIwzJN9KsxYzt2bO2RG4cYPBGT8m3uQ4OXU0WSCKJWNjiUzlpYeJ579nfO8CG_aGByRIag" alt="Elena Rostova" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant/50 shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Elena Rostova</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">City Ops Lead · SF</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button id="open-drawer-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Global Search -->
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" placeholder="Search complaints, CE-2026 IDs, or streets..." aria-label="Global complaint search" class="w-full pl-10 pr-4 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant/70 text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:bg-light-surface-container-lowest focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none transition-colors duration-state-change">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Department selector -->
+          <div class="relative hidden sm:block">
+            <label for="topbar-department-select" class="sr-only">Filter by municipal department</label>
+            <select id="topbar-department-select" class="appearance-none pl-3.5 pr-9 py-1.5 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant/60 font-label text-label-md focus:outline-none focus:ring-2 focus:ring-electric-blue cursor-pointer">
+              <option value="all">All Departments</option>
+              <option value="Public Works">Public Works</option>
+              <option value="Sanitation">Sanitation Dept</option>
+              <option value="Water &amp; Sewer">Water &amp; Sewer</option>
+              <option value="Electrical">Electrical Grid</option>
+              <option value="Parks &amp; Safety">Parks &amp; Safety</option>
+            </select>
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">expand_more</span>
+          </div>
+
+          <!-- Notifications -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open admin notifications (4 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 inline-block w-2.5 h-2.5 rounded-full bg-light-error ring-2 ring-light-surface-container-lowest"></span>
+          </button>
+
+          <!-- Admin Profile -->
+          <button type="button" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhwyVCFRh0Bo2n_VoqoZpzkb84646ADv7cKJ1opx2w5U6HXTPOxKpnq_18hspTRiMcDl4KTBjhuuq33puch3F7sgf-2BHEVMWdBYdwC8WZJYmXXsvp-aCt9EgWWt-KWaPLuqnKblmtt6XIRJQeCGi4Y78Sr6Ws7cfMOFYBF02xStIBOIwzJN9KsxYzt2bO2RG4cYPBGT8m3uQ4OXU0WSCKJWNjiUzlpYeJ579nfO8CG_aGByRIag" alt="Elena Rostova" class="w-7 h-7 rounded-full object-cover">
+            <span class="hidden md:inline font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Elena R.</span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant hidden md:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main id="top" class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-5">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Complaint Management</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Triage incoming citizen reports, deduplicate overlapping submissions, and route work orders to municipal departments.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button id="reset-filters-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt_off</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Reset Filters</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FILTER & SEARCH TOOLBAR -->
+        <section aria-label="Complaint Filters" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 shadow-sm flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <!-- Search by complaint ID or title -->
+            <div class="sm:col-span-2 relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="table-search-input" type="search" placeholder="Search by Complaint ID or title..." aria-label="Search by complaint ID or title" class="w-full pl-10 pr-3 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:bg-light-surface-container-lowest focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+            </div>
+
+            <!-- Filter by Category -->
+            <div>
+              <label for="filter-category" class="sr-only">Filter by category</label>
+              <select id="filter-category" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                <option value="all">All Categories</option>
+                <option value="Roads">Roads</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water">Water</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Public Safety">Public Safety</option>
+              </select>
+            </div>
+
+            <!-- Filter by Location -->
+            <div>
+              <label for="filter-location" class="sr-only">Filter by location</label>
+              <select id="filter-location" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                <option value="all">All Locations</option>
+                <option value="Midtown">Midtown</option>
+                <option value="Mission">Mission</option>
+                <option value="SoMa">SoMa</option>
+                <option value="Hayes Valley">Hayes Valley</option>
+                <option value="Polk Gulch">Polk Gulch</option>
+              </select>
+            </div>
+
+            <!-- Filter by Priority -->
+            <div>
+              <label for="filter-priority" class="sr-only">Filter by priority</label>
+              <select id="filter-priority" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                <option value="all">All Priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <!-- Filter by Status -->
+            <div>
+              <label for="filter-status" class="sr-only">Filter by status</label>
+              <select id="filter-status" class="w-full px-3 py-2 rounded-DEFAULT bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                <option value="all">All Statuses</option>
+                <option value="Reported">Reported</option>
+                <option value="In Review">In Review</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Awaiting Verification">Awaiting Verification</option>
+                <option value="Verified Resolved">Verified Resolved</option>
+                <option value="Duplicate">Duplicate</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Second Filter Row: Date Range + Quick Count -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-light-outline-variant/40">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Date Range:</span>
+              <label for="filter-date-range" class="sr-only">Date range filter</label>
+              <select id="filter-date-range" class="px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface font-label text-label-md focus:border-electric-blue focus:ring-2 focus:ring-electric-blue/20 focus:outline-none">
+                <option value="30d">Last 30 Days (Oct 25 – Nov 24, 2026)</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="90d">Last 90 Days</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
+
+            <span id="visible-count-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              7 visible on page · 1,482 total
+            </span>
+          </div>
+        </section>
+
+        <!-- BULK ACTIONS BAR -->
+        <section aria-label="Bulk Actions" class="bg-light-primary text-light-on-primary rounded-lg px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span id="bulk-selected-count" class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">2 complaints selected</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-bulk-action="Approved selected complaints" class="bulk-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-primary hover:bg-light-secondary-container font-label text-label-md transition-colors cursor-pointer whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">Approve</span>
+            </button>
+
+            <button type="button" data-bulk-action="Assigned selected complaints to Public Works" class="bulk-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-primary-container text-light-on-primary hover:bg-electric-blue font-label text-label-md transition-colors cursor-pointer whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment_ind</span>
+              <span data-design-text-token="label-md">Assign Department</span>
+            </button>
+
+            <button type="button" data-bulk-action="Marked selected complaints as duplicate" class="bulk-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-primary-container text-light-on-primary hover:bg-electric-blue font-label text-label-md transition-colors cursor-pointer whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md">Mark Duplicate</span>
+            </button>
+
+            <button type="button" data-bulk-action="Rejected selected complaints" class="bulk-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-error-container text-light-on-error-container hover:bg-light-surface-container-lowest font-label text-label-md transition-colors cursor-pointer whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-md">Reject</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ENTERPRISE COMPLAINTS TABLE -->
+        <section aria-label="Complaints Table" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg shadow-sm flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1120px]">
+              <thead>
+                <tr class="bg-light-surface-container-low/80 border-b border-light-outline-variant/60">
+                  <th scope="col" class="py-3 pl-4 pr-2 w-10">
+                    <label class="sr-only" for="select-all-rows">Select all complaints</label>
+                    <input id="select-all-rows" type="checkbox" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Complaint ID</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Photo</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Issue Title</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Citizen</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Location</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Category</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Reported Date</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Priority</th>
+                  <th scope="col" class="py-3 px-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider whitespace-nowrap" data-design-text-token="label-sm">Status</th>
+                  <th scope="col" class="py-3 pl-3 pr-4 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="complaints-tbody" class="divide-y divide-light-outline-variant/50">
+
+                <!-- Row 1 (Checked) -->
+                <tr class="complaint-row bg-light-surface-container-low/30 hover:bg-light-surface-container-low/60 transition-colors" data-category="Roads" data-location="Midtown" data-priority="Critical" data-status="Reported">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" checked aria-label="Select CE-2026-4821" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4821</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdVpeiuA9bWGF-2qNp8ex3YXJQqbrUcq3Mxzp28sSpuNN2QSSdaR0qk7XOJVuLEtbxoZLY7qPA94_QnrpayCd6kvv_KaifYOqu_bfH9XAGYTkuC3S_-6OdAJ8mxMYR8RjQG5JBeYRnCkJnXp_b8T663txxHw3LOaX2OuUaEt6EJJhoadW1G0k8IKnFzhJ1eydJW-lFxenhOj2LSeibJFyMfDbQ1VRaj-nIxPBUp56J700H3QRScj8" alt="Deep pothole on 4th and Pine" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Deep pothole near bus lane</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbE-5nSjRvpjrY5DKlirdOBUpLnr4xWmz_N_xxotqI858u4tEsPKeAhiNJ81AHzSCo0OnIoKJrbYwm3_jK6LblKRnQm2GG1FOVBlwfke7dCFPt2gWSMfpJodddEWDKENCreuiSQY8YLPZYvMsGwZTc1lnBWya1aetVeUozPwv9fIigDZKrm-TffQLkffjvjKpxzty5niR54K1Zqqj-MqoiOGQF6I4Ntfoa2NvECKCMOm8j_Yz5" alt="Maya Chen" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Maya Chen</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">4th &amp; Pine · Midtown</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Roads</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 24, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span data-component-id="badge-status-reported" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Reported</span>
+                    </span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4821" data-row-toast="Opening detail drawer for CE-2026-4821" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4821" data-row-toast="Approved CE-2026-4821 for dispatch" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4821" data-row-toast="Assigned CE-2026-4821 to Public Works" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4821 duplicate" data-row-toast="Marked CE-2026-4821 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4821" data-row-toast="Rejected CE-2026-4821" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2 (Checked) -->
+                <tr class="complaint-row bg-light-surface-container-low/30 hover:bg-light-surface-container-low/60 transition-colors" data-category="Drainage" data-location="Mission" data-priority="High" data-status="In Progress">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" checked aria-label="Select CE-2026-4819" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4819</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6QYxNvSGrP9wC0dd_IpKjuOJNLtT6Z1w_T9GLZdgwzgeNN15gvZaaGBm7LWk5gu5dWGAbf6DNtdEHO-PAP4bo9hHj5CEj6Bn00G1ZuxZ3VjSTXqqaqfIk-iOW_-Nsf1--ezNlG_nPICsiVk-IPnmGZB7kYOA9kLm8N72gZdSqZ1ohHvrT-hJudX47OJUZECqeQzNdgg0pDrTgu7jaxIm7Osk-zJyV6qUSIgC3I__FNCThx5l9ShE" alt="Storm drain backed up" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Storm drain backed up at curb</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9x9PcL4Cjtu99dtywU75zmxK_Vb4ks5cnp3S46nDEV0QIL72NdbSs9fvkKF7vmEPtwdBbWy04bcN2_GHZeB1S9q6WKTw3zRg2JuFQdQUVSfQAwAuBxnq3mqgUiaWvAGf8dVtjZnKW6mtwb56mVtO9hE0Qvli19wyKIZBIxLe0jk1nmcqNMOV0nPmG1uz6yU7VtRu4EwZEGj8zKCFrwU-XW6RBbZ3UWkp_h2QA__ZU2Zb7gjewY5uy" alt="Marcus Vance" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Marcus Vance</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Valencia &amp; 18th · Mission</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Drainage</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 23, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span data-component-id="badge-status-progress" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+                    </span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4819" data-row-toast="Opening detail drawer for CE-2026-4819" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4819" data-row-toast="Approved CE-2026-4819" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4819" data-row-toast="Reassigned CE-2026-4819" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4819 duplicate" data-row-toast="Marked CE-2026-4819 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4819" data-row-toast="Rejected CE-2026-4819" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr class="complaint-row hover:bg-light-surface-container-low/60 transition-colors" data-category="Electricity" data-location="SoMa" data-priority="High" data-status="Awaiting Verification">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" aria-label="Select CE-2026-4814" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4814</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCBQ87Q5fjVipWm25oP6wvTSJC5cTFloCZkGtPMmpA1k6G6664ua-8zWaH29b_noy35DQfKEvA3ofV6K_u8BI7D_jEiwOhqA8AsQ_plDxLj9h5r8rWP6cAxCxprO6VxdKr7ajYnfd9yt0fkX7WgWxWFjN1-dLXc85MR4jHt9EXWkTf7Fy0CCjO6hGL_FuDjEaUXPXjGmugmDB_0sAYRHz99j1JGMUNthIIi3HY1vfIsrPzgjhsYOVZTs59" alt="Crosswalk streetlight outage" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Crosswalk streetlight outage</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA86_hCLFnAjM8RmedeEGI9rT13_oF0LNfZsGy1yjrk-6SdEOZ_2jNVmhJjJB3rNumLyzg2DL1-hiuyYzM3jUhA1oZCBC5l-xR9W_6Gf-r_Vc0cwKODi4_7CIPljqxlzY-AHYVEbAH0Z1UJohiRprzLStfK3eEGobzMDaeM_ZrPmx9VPgOyAf0Dw57yglg3oT_Wpa2MaV11-MEhbsUjkd06iG6pAPYj0idA3HEsiYf6keJibzhNCQ" alt="David Kim" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">David Kim</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Oakwood &amp; 9th · SoMa</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Electricity</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 22, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Awaiting Verification</span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4814" data-row-toast="Opening detail drawer for CE-2026-4814" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4814" data-row-toast="Approved CE-2026-4814" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4814" data-row-toast="Assigned CE-2026-4814 to Electrical Grid" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4814 duplicate" data-row-toast="Marked CE-2026-4814 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4814" data-row-toast="Rejected CE-2026-4814" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="complaint-row hover:bg-light-surface-container-low/60 transition-colors" data-category="Garbage" data-location="Mission" data-priority="Medium" data-status="Verified Resolved">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" aria-label="Select CE-2026-4808" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4808</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZbX2wExu7ydK7H025imc2SYgUT9eclcYD8ZMYTJFiOHBncE6hHACAtlXs561ZeZ1uaKA_Hpxp7SQnHURExR-LMbe0jHS4SXq5wYd6do7Flqn4z8vh226l8iiRMq64GR4wenV3GB-oytXwXSlhDfpQhGkbpHo8oOz2TuSSybI-A1N0p6HkkyoTYyvP4w2AG8PIqqVD-o6rgnAT4MeJ9Hm9FfzYx0Vmh8Wy5VtCUS-8-jMH1HePGQ" alt="Overflowing alley dumpsters" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Overflowing alley dumpsters</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbE-5nSjRvpjrY5DKlirdOBUpLnr4xWmz_N_xxotqI858u4tEsPKeAhiNJ81AHzSCo0OnIoKJrbYwm3_jK6LblKRnQm2GG1FOVBlwfke7dCFPt2gWSMfpJodddEWDKENCreuiSQY8YLPZYvMsGwZTc1lnBWya1aetVeUozPwv9fIigDZKrm-TffQLkffjvjKpxzty5niR54K1Zqqj-MqoiOGQF6I4Ntfoa2NvECKCMOm8j_Yz5" alt="Maya Chen" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Maya Chen</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Mission &amp; 22nd · Mission</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Garbage</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 21, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span data-component-id="badge-status-verified" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified Resolved</span>
+                    </span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4808" data-row-toast="Opening detail drawer for CE-2026-4808" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4808" data-row-toast="Approved CE-2026-4808" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4808" data-row-toast="Assigned CE-2026-4808 to Sanitation Dept" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4808 duplicate" data-row-toast="Marked CE-2026-4808 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4808" data-row-toast="Rejected CE-2026-4808" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr class="complaint-row hover:bg-light-surface-container-low/60 transition-colors" data-category="Public Safety" data-location="Hayes Valley" data-priority="Medium" data-status="In Review">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" aria-label="Select CE-2026-4803" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4803</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxYa8Yps94bFza_qOS3gdmYdIOd-SUscVvLQFR7XdoW-6_-WF_lL6uPdzBY0M1Oi-C1GY6QtgT0yToaSTCnCN3303TuDYlH1t4vUceZBFzjZGcxc4eyeuwalXx9zZ7muv8hSqugdkh-nUFcFvxBCFun1AzJpiCudK0H4E_qJ4LJolecvxak5ch9nGISuGHp3-nl3i8Hzyv_-jvu_FvzPyNgHm3EZA3H9STyMicWgb23L_p_QxBdfVeCvCWA98aIAEkvw" alt="Cracked sidewalk hazard" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Cracked sidewalk hazard</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA86_hCLFnAjM8RmedeEGI9rT13_oF0LNfZsGy1yjrk-6SdEOZ_2jNVmhJjJB3rNumLyzg2DL1-hiuyYzM3jUhA1oZCBC5l-xR9W_6Gf-r_Vc0cwKODi4_7CIPljqxlzY-AHYVEbAH0Z1UJohiRprzLStfK3eEGobzMDaeM_ZrPmx9VPgOyAf0Dw57yglg3oT_Wpa2MaV11-MEhbsUjkd06iG6pAPYj0idA3HEsiYf6keJibzhNCQ" alt="David Kim" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">David Kim</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Hayes &amp; Gough · Hayes Valley</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Public Safety</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 20, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Medium</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">In Review</span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4803" data-row-toast="Opening detail drawer for CE-2026-4803" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4803" data-row-toast="Approved CE-2026-4803" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4803" data-row-toast="Assigned CE-2026-4803 to Parks &amp; Safety" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4803 duplicate" data-row-toast="Marked CE-2026-4803 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4803" data-row-toast="Rejected CE-2026-4803" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr class="complaint-row hover:bg-light-surface-container-low/60 transition-colors" data-category="Water" data-location="Polk Gulch" data-priority="Critical" data-status="Reported">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" aria-label="Select CE-2026-4799" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4799</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4WH6X7MTIR5ClQtOCs81jnPlploSdJJ4BGTkjABx-gGXGekxRAfqiYFyhtTdk7z-rr8_isbz3xTj5KVpHmXY1HZeliBk1BZA3EePbJrdnZBc3MSHUtXEjiGQkNrejDM0G_hFd1EXgiPeTWGF1yKEhi9elWQjXYaPascCC4AKQLTnqJNWoXDyhwwt2r87dUjhshwq9xYivg9BYyE8a8AKtfG3NzLWPAmFcS6UMOc2A7N79WGsuDeLOrF_5k5A" alt="Water main valve leak" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Water main valve leak</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9x9PcL4Cjtu99dtywU75zmxK_Vb4ks5cnp3S46nDEV0QIL72NdbSs9fvkKF7vmEPtwdBbWy04bcN2_GHZeB1S9q6WKTw3zRg2JuFQdQUVSfQAwAuBxnq3mqgUiaWvAGf8dVtjZnKW6mtwb56mVtO9hE0Qvli19wyKIZBIxLe0jk1nmcqNMOV0nPmG1uz6yU7VtRu4EwZEGj8zKCFrwU-XW6RBbZ3UWkp_h2QA__ZU2Zb7gjewY5uy" alt="Marcus Vance" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Marcus Vance</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Polk &amp; Bush · Polk Gulch</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Water</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 19, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span data-component-id="badge-status-reported" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container">
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Reported</span>
+                    </span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4799" data-row-toast="Opening detail drawer for CE-2026-4799" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4799" data-row-toast="Approved CE-2026-4799" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4799" data-row-toast="Assigned CE-2026-4799 to Water &amp; Sewer" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4799 duplicate" data-row-toast="Marked CE-2026-4799 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4799" data-row-toast="Rejected CE-2026-4799" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 7 -->
+                <tr class="complaint-row hover:bg-light-surface-container-low/60 transition-colors" data-category="Roads" data-location="Midtown" data-priority="Low" data-status="Duplicate">
+                  <td class="py-3 pl-4 pr-2">
+                    <input type="checkbox" aria-label="Select CE-2026-4792" class="row-checkbox w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-electric-blue cursor-pointer">
+                  </td>
+                  <td class="py-3 px-3 font-mono text-mono-sm text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">CE-2026-4792</td>
+                  <td class="py-3 px-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCqevKQ3qyckxVa-IYkPxu4njTBXxOub1o1yiDu-S-N_SjwYFz1GH6cSlJeP-VGt4y8GbQIPi7IR4izyANv3Uczjqyg2DWaSgQVNYD_hr1o98TRv6UceQGUPyPeAfPfA1vcD2KmuEGTJEPwbMHXnlyItHEv5-231Wo5epl5FzyQwzA6HXDDnPuocE80N3u7te8NhMc3punwGTyL1G_qiGysqkXRoAxJOACYXxdXxX7HOXWYDJt_g" alt="Lane asphalt depression" class="w-12 h-9 rounded-sm object-cover border border-light-outline-variant/50">
+                  </td>
+                  <td class="py-3 px-3 font-label text-label-md text-light-on-surface whitespace-nowrap" data-design-text-token="label-md">Lane asphalt depression</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbE-5nSjRvpjrY5DKlirdOBUpLnr4xWmz_N_xxotqI858u4tEsPKeAhiNJ81AHzSCo0OnIoKJrbYwm3_jK6LblKRnQm2GG1FOVBlwfke7dCFPt2gWSMfpJodddEWDKENCreuiSQY8YLPZYvMsGwZTc1lnBWya1aetVeUozPwv9fIigDZKrm-TffQLkffjvjKpxzty5niR54K1Zqqj-MqoiOGQF6I4Ntfoa2NvECKCMOm8j_Yz5" alt="Maya Chen" class="w-6 h-6 rounded-full object-cover shrink-0">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Maya Chen</span>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">4th &amp; Pine · Midtown</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface whitespace-nowrap" data-design-text-token="body-sm">Roads</td>
+                  <td class="py-3 px-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Nov 18, 2026</td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Low</span>
+                  </td>
+                  <td class="py-3 px-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Duplicate</span>
+                  </td>
+                  <td class="py-3 pl-3 pr-4 whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" title="View details" aria-label="View details for CE-2026-4792" data-row-toast="Opening detail drawer for CE-2026-4792" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                      <button type="button" title="Approve report" aria-label="Approve CE-2026-4792" data-row-toast="Approved CE-2026-4792" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-success-container hover:bg-success-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                      </button>
+                      <button type="button" title="Assign department" aria-label="Assign department to CE-2026-4792" data-row-toast="Assigned CE-2026-4792 to Public Works" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-primary hover:bg-light-secondary-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_ind</span>
+                      </button>
+                      <button type="button" title="Mark duplicate" aria-label="Mark CE-2026-4792 duplicate" data-row-toast="Marked CE-2026-4792 as duplicate" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-on-warning-container hover:bg-warning-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                      </button>
+                      <button type="button" title="Reject report" aria-label="Reject CE-2026-4792" data-row-toast="Rejected CE-2026-4792" class="row-action-btn w-7 h-7 rounded-sm inline-flex items-center justify-center text-light-error hover:bg-light-error-container cursor-pointer">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PAGINATION FOOTER -->
+          <footer class="px-4 py-3.5 border-t border-light-outline-variant/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+              Showing <strong class="text-light-on-surface font-semibold">1–7</strong> of <strong class="text-light-on-surface font-semibold">1,482</strong> complaints
+            </span>
+
+            <nav aria-label="Pagination" class="flex items-center gap-1.5">
+              <button type="button" disabled class="px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant/60 bg-light-surface text-light-on-surface-variant font-label text-label-md cursor-not-allowed">
+                <span data-design-text-token="label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md tabular-nums cursor-pointer">1</button>
+              <button type="button" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums cursor-pointer">2</button>
+              <button type="button" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums cursor-pointer">3</button>
+              <span class="px-1.5 font-body text-body-sm text-light-on-surface-variant">…</span>
+              <button type="button" class="px-2.5 h-8 rounded-DEFAULT border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums cursor-pointer">212</button>
+              <button type="button" class="px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant/60 bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Next</span>
+              </button>
+            </nav>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Action Toast Feedback -->
+  <div id="admin-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface shadow-lg">
+    <span class="material-symbols-outlined text-title-md text-teal-accent" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Action queued</span>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const openBtn = document.getElementById('open-drawer-btn');
+      const closeBtn = document.getElementById('close-drawer-btn');
+
+      function openDrawer() {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeDrawer() {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Filtering
+      const searchInput = document.getElementById('table-search-input');
+      const globalSearch = document.getElementById('global-search-input');
+      const catSelect = document.getElementById('filter-category');
+      const locSelect = document.getElementById('filter-location');
+      const priSelect = document.getElementById('filter-priority');
+      const statusSelect = document.getElementById('filter-status');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const rows = document.querySelectorAll('.complaint-row');
+      const countLabel = document.getElementById('visible-count-label');
+
+      function applyFilters() {
+        const q = ((searchInput ? searchInput.value : '') || (globalSearch ? globalSearch.value : '')).trim().toLowerCase();
+        const cat = catSelect ? catSelect.value : 'all';
+        const loc = locSelect ? locSelect.value : 'all';
+        const pri = priSelect ? priSelect.value : 'all';
+        const st = statusSelect ? statusSelect.value : 'all';
+        let visible = 0;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const matchQ = !q || text.includes(q);
+          const matchCat = cat === 'all' || row.getAttribute('data-category') === cat;
+          const matchLoc = loc === 'all' || row.getAttribute('data-location') === loc;
+          const matchPri = pri === 'all' || row.getAttribute('data-priority') === pri;
+          const matchSt = st === 'all' || row.getAttribute('data-status') === st;
+          const show = matchQ && matchCat && matchLoc && matchPri && matchSt;
+          row.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (countLabel) {
+          countLabel.textContent = visible + ' visible on page · 1,482 total';
+        }
+      }
+
+      [searchInput, globalSearch].forEach((el) => el && el.addEventListener('input', applyFilters));
+      [catSelect, locSelect, priSelect, statusSelect].forEach((el) => el && el.addEventListener('change', applyFilters));
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          if (globalSearch) globalSearch.value = '';
+          if (catSelect) catSelect.value = 'all';
+          if (locSelect) locSelect.value = 'all';
+          if (priSelect) priSelect.value = 'all';
+          if (statusSelect) statusSelect.value = 'all';
+          applyFilters();
+        });
+      }
+
+      // Bulk selection
+      const selectAll = document.getElementById('select-all-rows');
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+      const bulkCount = document.getElementById('bulk-selected-count');
+
+      function updateBulkCount() {
+        const checked = document.querySelectorAll('.row-checkbox:checked').length;
+        if (bulkCount) {
+          bulkCount.textContent = checked + (checked === 1 ? ' complaint selected' : ' complaints selected');
+        }
+      }
+
+      if (selectAll) {
+        selectAll.addEventListener('change', () => {
+          checkboxes.forEach((cb) => {
+            cb.checked = selectAll.checked;
+          });
+          updateBulkCount();
+        });
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateBulkCount));
+
+      // Toast
+      const toast = document.getElementById('admin-toast');
+      const toastText = document.getElementById('admin-toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      document.querySelectorAll('.row-action-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(btn.getAttribute('data-row-toast') || 'Action completed.');
+        });
+      });
+
+      document.querySelectorAll('.bulk-action-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showToast(btn.getAttribute('data-bulk-action') || 'Bulk action applied.');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
